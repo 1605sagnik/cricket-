@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Wiki | Cricket Player Stats{% endblock %}
+
+{% block content %}
+<section style="padding:80px 20px; text-align:center;">
+  <h2 style="color:#003366; font-size:2.5em;">📖 Cricket Player Wiki</h2>
+  <p style="max-width:700px; margin:auto; font-size:1.1em; color:#444;">Enter the name of any cricketer below to view their ODI batting statistics.</p>
+
+  <form method="POST" style="margin-top:40px;">
+    <input type="text" name="player" placeholder="Enter player name (e.g., Kohli, Tendulkar)" 
+           style="width:60%; padding:12px; border:1px solid #ccc; border-radius:5px; font-size:1em;">
+    <button type="submit" 
+            style="background:linear-gradient(90deg, #007bff, #00b4d8); color:white; border:none; padding:12px 25px; border-radius:5px; font-size:1em; cursor:pointer;">
+      🔍 Search
+    </button>
+  </form>
+
+  {% if player_data %}
+    {% if player_data == "not_found" %}
+      <h3 style="color:red; margin-top:40px;">❌ No player found. Please try again.</h3>
+    {% else %}
+      <div style="background:white; margin:50px auto; padding:30px; max-width:700px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:left;">
+        <h2 style="color:#003366; text-align:center;">{{ player_data['Player'] }}</h2>
+        <p><b>Span:</b> {{ player_data['Span'] }}</p>
+        <p><b>Matches:</b> {{ player_data['Mat'] }}</p>
+        <p><b>Innings:</b> {{ player_data['Inns'] }}</p>
+        <p><b>Runs:</b> {{ player_data['Runs'] }}</p>
+        <p><b>Highest Score:</b> {{ player_data['HS'] }}</p>
+        <p><b>Average:</b> {{ player_data['Ave'] }}</p>
+        <p><b>Strike Rate:</b> {{ player_data['SR'] }}</p>
+        <p><b>100s:</b> {{ player_data['100'] }}, <b>50s:</b> {{ player_data['50'] }}</p>
+        <p><b>4s:</b> {{ player_data['4s'] }}, <b>6s:</b> {{ player_data['6s'] }}</p>
+      </div>
+
+      <!-- Interactive Cricket Field -->
+      <div style="margin-top:60px;">
+        <h3 style="color:#003366;">🏟️ Learn the Cricket Field</h3>
+        <p style="color:#555;">Hover or click on the dots to learn what each fielding area is called!</p>
+
+        <div id="cricket-field" 
+             style="position:relative; margin:auto; width:450px; height:450px; 
+             background-color:#2e7d32; 
+             background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Cricket_field_positions2.svg/800px-Cricket_field_positions2.svg.png');
+             background-size:contain;
+             background-repeat:no-repeat;
+             background-position:center;
+             border-radius:50%;
+             box-shadow:0 8px 20px rgba(0,0,0,0.3);
+             cursor:pointer;">
+        </div>
+
+        <div id="tooltip" 
+             style="display:none; position:absolute; background:#fff; border:2px solid #007bff; padding:10px 15px; border-radius:6px; 
+             box-shadow:0 3px 10px rgba(0,0,0,0.3); color:#003366; font-weight:600; z-index:10;">
+        </div>
+      </div>
+
+      <div style="margin-top:80px;">
+        <a href="{{ url_for('home') }}">
+          <button style="background:linear-gradient(90deg, #ffcc00, #ffeb3b); color:#1b5e20; border:none; padding:16px 50px; border-radius:50px; font-size:1.1em; font-weight:bold; cursor:pointer; box-shadow:0 6px 15px rgba(0,0,0,0.15); transition:all 0.3s ease;">
+            Back to home
+          </button>
+        </a>
+      </div>
+    {% endif %}
+  {% endif %}
+</section>
+
+<!-- 🏏 Interactive Cricket Field Script -->
+<script>
+const field = document.getElementById('cricket-field');
+const tooltip = document.getElementById('tooltip');
+
+// Zones with clickable coordinates
+const zones = [
+  {x: 225, y: 80, name: 'Straight Drive (Mid-off)'},
+  {x: 340, y: 120, name: 'Cover'},
+  {x: 120, y: 120, name: 'Mid-on'},
+  {x: 350, y: 230, name: 'Point'},
+  {x: 90, y: 230, name: 'Square Leg'},
+  {x: 330, y: 330, name: 'Third Man'},
+  {x: 120, y: 330, name: 'Fine Leg'},
+  {x: 225, y: 380, name: 'Long-on'}
+];
+
+// Create dots dynamically
+zones.forEach(zone => {
+  const dot = document.createElement('div');
+  dot.classList.add('field-dot');
+  dot.style.left = `${zone.x - 7}px`;
+  dot.style.top = `${zone.y - 7}px`;
+  dot.dataset.name = zone.name;
+  field.appendChild(dot);
+});
+
+// Add hover + click interactivity
+document.querySelectorAll('.field-dot').forEach(dot => {
+  dot.addEventListener('mouseenter', (e) => {
+    tooltip.style.display = 'block';
+    tooltip.textContent = e.target.dataset.name;
+    tooltip.style.left = `${e.pageX - 60}px`;
+    tooltip.style.top = `${e.pageY - 60}px`;
+  });
+  dot.addEventListener('mouseleave', () => tooltip.style.display = 'none');
+  dot.addEventListener('click', (e) => {
+    field.style.boxShadow = "0 0 25px 10px rgba(255,255,0,0.5)";
+    setTimeout(() => field.style.boxShadow = "0 8px 20px rgba(0,0,0,0.3)", 800);
+  });
+});
+</script>
+
+<!-- ⚪ Field Dot Styles -->
+<style>
+.field-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background-color: #ffeb3b;
+  border: 2px solid #1b5e20;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+.field-dot:hover {
+  background-color: #00e676;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px 3px rgba(255,255,255,0.8);
+}
+</style>
+{% endblock %}

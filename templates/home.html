@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Home | Cricket Batting Stats{% endblock %}
+
+{% block content %}
+<section style="text-align:center; padding:80px 20px; background:linear-gradient(to bottom right, #f9fff3, #fffbe6);">
+
+  <!-- HERO SECTION -->
+  <div style="max-width:1000px; margin:auto;">
+    <h2 style="font-size:2.8em; color:#1b5e20; font-weight:800;">🏏 Unleash the Champion Batsman Within</h2>
+    <p style="font-size:1.2em; color:#2c3e50; max-width:800px; margin:20px auto; line-height:1.8;">
+      Every boundary starts with a single shot — and every great batsman starts with practice, patience, and purpose.
+      Welcome to the world of cricketing excellence — where skill meets strategy and legends are made!
+    </p>
+  </div>
+
+  <!-- HERO IMAGE -->
+  <div style="margin:40px auto;">
+    <img src="https://t4.ftcdn.net/jpg/04/48/70/47/240_F_448704711_mcfb8PHHWrXMcWjJXeSQHRil8RIrjPUE.jpg"
+         alt="Cricket Action"
+         style="width:80%; max-width:200px; border-radius:20px; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
+  </div>
+
+  <!-- BATSMANSHIP SKILLS -->
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:60px;">
+    <div style="background:white; width:300px; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.1); padding:30px; transition:transform 0.3s; border-top:5px solid #4caf50;">
+      <h3 style="color:#2e7d32;">🎯 Perfect Your Technique</h3>
+      <p style="color:#444;">Focus on your balance, grip, and backlift. Precision and control define your class as a batsman.</p>
+      <img src="https://cdn-icons-png.flaticon.com/512/3597/3597110.png" style="width:55px; margin-top:10px;">
+    </div>
+
+    <div style="background:white; width:300px; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.1); padding:30px; transition:transform 0.3s; border-top:5px solid #81c784;">
+      <h3 style="color:#2e7d32;">🧠 Build Game Awareness</h3>
+      <p style="color:#444;">Great batsmen adapt to conditions — they read the bowlers, the pitch, and the match situation.</p>
+      <img src="https://cdn-icons-png.flaticon.com/512/4727/4727425.png" style="width:55px; margin-top:10px;">
+    </div>
+
+    <div style="background:white; width:300px; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.1); padding:30px; transition:transform 0.3s; border-top:5px solid #aee571;">
+      <h3 style="color:#2e7d32;">🔥 Play with Passion</h3>
+      <p style="color:#444;">Channel your energy like Virat, elegance like Williamson, and calm like Dhoni. Passion wins hearts.</p>
+      <img src="https://cdn-icons-png.flaticon.com/512/3190/3190930.png" style="width:55px; margin-top:10px;">
+    </div>
+  </div>
+
+  <!-- MOTIVATIONAL QUOTE -->
+  <div style="margin-top:90px; background:white; max-width:850px; margin:auto; border-radius:15px; padding:40px; box-shadow:0 6px 20px rgba(0,0,0,0.15); border-left:8px solid #4caf50;">
+    <h3 style="color:#1b5e20; font-size:1.7em;">🏆 “Talent wins matches, but teamwork and intelligence win championships.”</h3>
+    <p style="margin-top:15px; color:#444;">— Mahendra Singh Dhoni</p>
+  </div>
+
+  <!-- FIELD IMAGE -->
+  <div style="margin-top:60px;">
+    <img src="https://t3.ftcdn.net/jpg/09/87/66/68/240_F_987666811_DD28GzxToiNta1Wlr9DYxDEVcdU6d4df.jpg"
+         alt="Cricket Field Layout"
+         style="width:85%; max-width:500px; border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+  </div>
+
+  <!-- CTA -->
+  <div style="margin-top:80px;">
+    <a href="{{ url_for('wiki') }}">
+      <button style="background:linear-gradient(90deg, #ffcc00, #ffeb3b); color:#1b5e20; border:none; padding:16px 50px; border-radius:50px; font-size:1.1em; font-weight:bold; cursor:pointer; box-shadow:0 6px 15px rgba(0,0,0,0.15); transition:all 0.3s ease;">
+        Next → Explore Player Stats
+      </button>
+    </a>
+  </div>
+
+</section>
+
+<style>
+div:hover {
+  transform: scale(1.03);
+  transition: 0.3s ease-in-out;
+}
+button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg, #ffe033, #fff176);
+}
+</style>
+
+{% endblock %}
